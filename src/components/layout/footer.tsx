@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { Github, Linkedin, Wallet, Heart } from 'lucide-react';
 
 export function Footer() {
@@ -15,12 +15,12 @@ export function Footer() {
               <span className="text-xl font-bold gradient-text">WealthWise</span>
             </Link>
             <p className="text-muted-foreground mb-4 max-w-md">
-              AI-powered personal finance management. Track expenses, set budgets, 
+              AI-powered personal finance management. Track expenses, set budgets,
               achieve goals, and get intelligent financial advice.
             </p>
             <div className="flex items-center gap-4">
               <a
-                href="https://github.com/yourusername"
+                href="https://github.com/SouparnaChatterjee"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
@@ -28,7 +28,7 @@ export function Footer() {
                 <Github className="h-5 w-5" />
               </a>
               <a
-                href="https://linkedin.com/in/yourprofile"
+                href="https://www.linkedin.com/in/souparna-chatterjee-864177223/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
@@ -58,7 +58,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/ai-advisor" className="text-muted-foreground hover:text-foreground transition-colors">
+                <Link href="/dashboard/ai-advisor" className="text-muted-foreground hover:text-foreground transition-colors">
                   AI Advisor
                 </Link>
               </li>
@@ -100,17 +100,17 @@ export function Footer() {
           <p className="text-sm text-muted-foreground flex items-center gap-1">
             Made with <Heart className="h-4 w-4 text-finance-expense fill-finance-expense" /> by{' '}
             <a
-              href="https://github.com/yourusername"
+              href="https://github.com/SouparnaChatterjee"
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-foreground hover:text-primary transition-colors"
             >
-              Your Name
+              Souparna Chatterjee
             </a>
           </p>
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/yourusername"
+              href="https://github.com/SouparnaChatterjee"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
@@ -119,7 +119,7 @@ export function Footer() {
               GitHub
             </a>
             <a
-              href="https://linkedin.com/in/yourprofile"
+              href="https://www.linkedin.com/in/souparna-chatterjee-864177223/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"

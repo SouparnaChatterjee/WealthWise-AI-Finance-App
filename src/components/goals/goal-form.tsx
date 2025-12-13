@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
@@ -38,7 +38,7 @@ export function GoalForm({ goal, mode = 'create' }: GoalFormProps) {
   const router = useRouter();
   const { toast } = useToast();
 
-  const defaultDeadline = addMonths(new Date(), 6);
+  const defaultDate = addMonths(new Date(), 6);
 
   const {
     register,
@@ -53,21 +53,20 @@ export function GoalForm({ goal, mode = 'create' }: GoalFormProps) {
       description: goal?.description || '',
       targetAmount: goal?.targetAmount || undefined,
       currentAmount: goal?.currentAmount || 0,
-      deadline: goal?.deadline ? new Date(goal.deadline).toISOString() : defaultDeadline.toISOString(),
+      targetDate: goal?.targetDate ? new Date(goal.targetDate).toISOString() : defaultDate.toISOString(),
       category: goal?.category || 'savings',
       color: goal?.color || COLORS[0],
     },
   });
 
   const selectedColor = watch('color');
-  const deadline = watch('deadline');
+  const targetDate = watch('targetDate');
 
   const onSubmit = async (data: GoalInput) => {
     try {
-      const url = mode === 'edit' ? `/api/goals/${goal?._id}` : '/api/goals';
-
+      const url = '/api/goals';
       const response = await fetch(url, {
-        method: mode === 'edit' ? 'PUT' : 'POST',
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
@@ -78,8 +77,8 @@ export function GoalForm({ goal, mode = 'create' }: GoalFormProps) {
       }
 
       toast({
-        title: mode === 'edit' ? 'Goal updated' : 'Goal created',
-        description: `Your goal has been ${mode === 'edit' ? 'updated' : 'created'} successfully.`,
+        title: 'Goal created',
+        description: 'Your goal has been created successfully.',
       });
 
       router.push('/goals');
@@ -95,36 +94,34 @@ export function GoalForm({ goal, mode = 'create' }: GoalFormProps) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      {/* Goal Name */}
       <div className="space-y-2">
         <Label htmlFor="name">Goal Name</Label>
         <Input
           id="name"
           placeholder="e.g., Emergency Fund"
           {...register('name')}
-          error={errors.name?.message}
+          className="bg-background text-foreground"
         />
+        {errors.name && <p className="text-red-500 text-sm">{errors.name.message}</p>}
       </div>
 
-      {/* Description */}
       <div className="space-y-2">
         <Label htmlFor="description">Description (Optional)</Label>
         <Textarea
           id="description"
           placeholder="What is this goal for?"
           {...register('description')}
-          error={errors.description?.message}
+          className="bg-background text-foreground"
         />
       </div>
 
-      {/* Category */}
       <div className="space-y-2">
         <Label>Category</Label>
         <Select
           value={watch('category')}
           onValueChange={(value) => setValue('category', value)}
         >
-          <SelectTrigger>
+          <SelectTrigger className="bg-background text-foreground">
             <SelectValue placeholder="Select a category" />
           </SelectTrigger>
           <SelectContent>
@@ -141,9 +138,9 @@ export function GoalForm({ goal, mode = 'create' }: GoalFormProps) {
             ))}
           </SelectContent>
         </Select>
+        {errors.category && <p className="text-red-500 text-sm">{errors.category.message}</p>}
       </div>
 
-      {/* Target Amount */}
       <div className="space-y-2">
         <Label htmlFor="targetAmount">Target Amount</Label>
         <div className="relative">
@@ -154,61 +151,38 @@ export function GoalForm({ goal, mode = 'create' }: GoalFormProps) {
             step="0.01"
             min="0"
             placeholder="10,000.00"
-            className="pl-7"
+            className="pl-7 bg-background text-foreground"
             {...register('targetAmount', { valueAsNumber: true })}
-            error={errors.targetAmount?.message}
           />
         </div>
+        {errors.targetAmount && <p className="text-red-500 text-sm">{errors.targetAmount.message}</p>}
       </div>
 
-      {/* Current Amount (for edit mode) */}
-      {mode === 'edit' && (
-        <div className="space-y-2">
-          <Label htmlFor="currentAmount">Current Amount</Label>
-          <div className="relative">
-            <span className="absolute left-3 top-2.5 text-muted-foreground">$</span>
-            <Input
-              id="currentAmount"
-              type="number"
-              step="0.01"
-              min="0"
-              placeholder="0.00"
-              className="pl-7"
-              {...register('currentAmount', { valueAsNumber: true })}
-            />
-          </div>
-        </div>
-      )}
-
-      {/* Deadline */}
       <div className="space-y-2">
         <Label>Target Deadline</Label>
         <Popover>
           <PopoverTrigger asChild>
             <Button
               variant="outline"
-              className={cn(
-                'w-full justify-start text-left font-normal',
-                !deadline && 'text-muted-foreground'
-              )}
+              className="w-full justify-start text-left font-normal bg-background text-foreground"
             >
               <CalendarIcon className="mr-2 h-4 w-4" />
-              {deadline ? format(new Date(deadline), 'PPP') : 'Pick a date'}
+              {targetDate ? format(new Date(targetDate), 'PPP') : 'Pick a date'}
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0" align="start">
             <Calendar
               mode="single"
-              selected={deadline ? new Date(deadline) : undefined}
-              onSelect={(date) => date && setValue('deadline', date.toISOString())}
+              selected={targetDate ? new Date(targetDate) : undefined}
+              onSelect={(date) => date && setValue('targetDate', date.toISOString())}
               disabled={(date) => date < new Date()}
               initialFocus
             />
           </PopoverContent>
         </Popover>
+        {errors.targetDate && <p className="text-red-500 text-sm">{errors.targetDate.message}</p>}
       </div>
 
-      {/* Color */}
       <div className="space-y-2">
         <Label>Color</Label>
         <div className="flex gap-2">
@@ -227,7 +201,6 @@ export function GoalForm({ goal, mode = 'create' }: GoalFormProps) {
         </div>
       </div>
 
-      {/* Actions */}
       <div className="flex gap-4">
         <Button
           type="button"
@@ -248,7 +221,7 @@ export function GoalForm({ goal, mode = 'create' }: GoalFormProps) {
               Saving...
             </>
           ) : (
-            mode === 'edit' ? 'Update Goal' : 'Create Goal'
+            'Create Goal'
           )}
         </Button>
       </div>

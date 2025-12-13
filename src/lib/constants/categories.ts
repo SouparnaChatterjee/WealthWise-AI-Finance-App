@@ -1,4 +1,4 @@
-export const EXPENSE_CATEGORIES = [
+﻿export const EXPENSE_CATEGORIES = [
   { id: 'housing', name: 'Housing', icon: 'home', color: '#6366F1' },
   { id: 'transportation', name: 'Transportation', icon: 'car', color: '#8B5CF6' },
   { id: 'food', name: 'Food & Dining', icon: 'utensils', color: '#EC4899' },
@@ -11,8 +11,8 @@ export const EXPENSE_CATEGORIES = [
   { id: 'personal', name: 'Personal Care', icon: 'user', color: '#A855F7' },
   { id: 'subscriptions', name: 'Subscriptions', icon: 'repeat', color: '#06B6D4' },
   { id: 'travel', name: 'Travel', icon: 'plane', color: '#0EA5E9' },
-  { id: 'gifts', name: 'Gifts & Donations', icon: 'gift', color: '#D946EF' },
-  { id: 'other', name: 'Other', icon: 'more-horizontal', color: '#6B7280' },
+  { id: 'expense-gifts', name: 'Gifts & Donations', icon: 'gift', color: '#D946EF' },
+  { id: 'expense-other', name: 'Other', icon: 'more-horizontal', color: '#6B7280' },
 ] as const;
 
 export const INCOME_CATEGORIES = [
@@ -23,8 +23,8 @@ export const INCOME_CATEGORIES = [
   { id: 'business', name: 'Business', icon: 'store', color: '#EC4899' },
   { id: 'dividends', name: 'Dividends', icon: 'dollar-sign', color: '#14B8A6' },
   { id: 'refunds', name: 'Refunds', icon: 'refresh-cw', color: '#6366F1' },
-  { id: 'gifts', name: 'Gifts', icon: 'gift', color: '#D946EF' },
-  { id: 'other', name: 'Other', icon: 'more-horizontal', color: '#6B7280' },
+  { id: 'income-gifts', name: 'Gifts', icon: 'gift', color: '#D946EF' },
+  { id: 'income-other', name: 'Other', icon: 'more-horizontal', color: '#6B7280' },
 ] as const;
 
 export const GOAL_CATEGORIES = [
@@ -33,11 +33,11 @@ export const GOAL_CATEGORIES = [
   { id: 'vacation', name: 'Vacation', icon: 'plane', color: '#0EA5E9' },
   { id: 'home', name: 'Home', icon: 'home', color: '#6366F1' },
   { id: 'car', name: 'Car', icon: 'car', color: '#8B5CF6' },
-  { id: 'education', name: 'Education', icon: 'graduation-cap', color: '#14B8A6' },
+  { id: 'education-goal', name: 'Education', icon: 'graduation-cap', color: '#14B8A6' },
   { id: 'retirement', name: 'Retirement', icon: 'sunset', color: '#F59E0B' },
   { id: 'wedding', name: 'Wedding', icon: 'heart', color: '#EC4899' },
   { id: 'investment', name: 'Investment', icon: 'trending-up', color: '#3B82F6' },
-  { id: 'other', name: 'Other', icon: 'target', color: '#6B7280' },
+  { id: 'goal-other', name: 'Other', icon: 'target', color: '#6B7280' },
 ] as const;
 
 export function getCategoryById(id: string, type: 'income' | 'expense') {

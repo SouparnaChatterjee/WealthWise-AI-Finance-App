@@ -1,125 +1,195 @@
-import { Suspense } from 'react';
-import { PageHeader } from '@/components/shared/page-header';
-import { AIChat } from '@/components/ai/ai-chat';
-import { AIInsightsCard } from '@/components/ai/ai-insights-card';
-import { AIRecommendations } from '@/components/ai/ai-recommendations';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Brain, Lightbulb, MessageSquare, TrendingUp } from 'lucide-react';
+﻿'use client';
+
+import { useState } from 'react';
 
 export default function AIAdvisorPage() {
+  const [input, setInput] = useState('');
+  const [messages, setMessages] = useState([
+    {
+      id: '1',
+      role: 'assistant',
+      content: 'Welcome to your AI Financial Assistant! I can help you with budgeting, savings, and financial planning.',
+    }
+  ]);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSend = async () => {
+    if (!input.trim() || isLoading) return;
+
+    const userMessage = {
+      id: Date.now().toString(),
+      role: 'user',
+      content: input.trim(),
+    };
+
+    setMessages(prev => [...prev, userMessage]);
+    setInput('');
+    setIsLoading(true);
+
+    // Simulate AI response
+    setTimeout(() => {
+      const aiMessage = {
+        id: (Date.now() + 1).toString(),
+        role: 'assistant',
+        content: generateResponse(input),
+      };
+      setMessages(prev => [...prev, aiMessage]);
+      setIsLoading(false);
+    }, 1000);
+  };
+
+  const generateResponse = (question) => {
+    const responses = {
+      'save money': 'Here are some great ways to save money:\n• Track your expenses\n• Create a budget using the 50/30/20 rule\n• Cut unnecessary subscriptions\n• Cook at home instead of dining out\n• Set up automatic savings',
+      'budget': 'The 50/30/20 rule is a great budgeting method:\n• 50% for needs (rent, groceries, utilities)\n• 30% for wants (entertainment, dining out)\n• 20% for savings and debt repayment',
+      'emergency fund': 'Your emergency fund should cover 3-6 months of expenses. Start small and build gradually:\n• Begin with  as initial goal\n• Save automatically each month\n• Keep it in a high-yield savings account',
+      'expenses': 'To reduce expenses:\n• Review monthly subscriptions\n• Use coupons and cashback apps\n• Buy generic brands\n• Plan meals and shop with a list\n• Consider cheaper alternatives for entertainment'
+    };
+
+    for (let key in responses) {
+      if (question.toLowerCase().includes(key)) {
+        return responses[key];
+      }
+    }
+
+    return Great question! Here's my advice: Focus on tracking your spending first, then create a realistic budget. Small consistent changes make the biggest impact on your financial health. Would you like specific advice on any area of your finances?;
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+  };
+
+  const suggestedQuestions = [
+    'How can I save more money?',
+    "What's the 50/30/20 rule?",
+    'How to create a budget?',
+    'Tips for reducing expenses'
+  ];
+
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="AI Financial Advisor"
-        description="Get personalized financial advice powered by AI"
-      />
+    <div style={{ padding: '20px', maxWidth: '800px', margin: '0 auto' }}>
+      <h1 style={{ fontSize: '32px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        🤖 AI Financial Advisor
+      </h1>
 
-      {/* Feature Cards */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card className="card-hover">
-          <CardContent className="p-6">
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-xl bg-purple-100 dark:bg-purple-900/30">
-                <MessageSquare className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+      {/* Messages */}
+      <div style={{ 
+        backgroundColor: '#f8f9fa', 
+        border: '1px solid #ddd', 
+        borderRadius: '8px', 
+        padding: '20px',
+        marginBottom: '20px',
+        height: '400px',
+        overflowY: 'auto'
+      }}>
+        {messages.map((message) => (
+          <div 
+            key={message.id}
+            style={{ 
+              marginBottom: '15px',
+              textAlign: message.role === 'user' ? 'right' : 'left'
+            }}
+          >
+            <div style={{
+              display: 'inline-block',
+              padding: '10px 15px',
+              borderRadius: '8px',
+              maxWidth: '70%',
+              backgroundColor: message.role === 'user' ? '#10b981' : 'white',
+              color: message.role === 'user' ? 'white' : 'black',
+              border: message.role === 'assistant' ? '1px solid #ddd' : 'none'
+            }}>
+              <strong>{message.role === 'user' ? 'You' : 'AI Assistant'}:</strong><br />
+              <div style={{ whiteSpace: 'pre-line', marginTop: '5px' }}>
+                {message.content}
               </div>
-              <div>
-                <h3 className="font-semibold">Chat Assistant</h3>
-                <p className="text-sm text-muted-foreground">
-                  Ask any financial question
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="card-hover">
-          <CardContent className="p-6">
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-xl bg-blue-100 dark:bg-blue-900/30">
-                <Lightbulb className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-              </div>
-              <div>
-                <h3 className="font-semibold">Smart Insights</h3>
-                <p className="text-sm text-muted-foreground">
-                  AI-analyzed spending patterns
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="card-hover">
-          <CardContent className="p-6">
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-xl bg-emerald-100 dark:bg-emerald-900/30">
-                <TrendingUp className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
-              </div>
-              <div>
-                <h3 className="font-semibold">Budget Optimization</h3>
-                <p className="text-sm text-muted-foreground">
-                  Personalized recommendations
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Main Content */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* AI Chat */}
-        <AIChat />
-
-        {/* Insights & Recommendations */}
-        <div className="space-y-6">
-          <Suspense fallback={<Skeleton className="h-[400px]" />}>
-            <AIInsightsCard />
-          </Suspense>
-
-          <Suspense fallback={<Skeleton className="h-[400px]" />}>
-            <AIRecommendations />
-          </Suspense>
-        </div>
-      </div>
-
-      {/* Tips Section */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Brain className="h-5 w-5 text-primary" />
-            How to Get the Most from AI Advisor
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <div className="p-4 rounded-lg bg-muted/50">
-              <p className="font-medium mb-1">💬 Be Specific</p>
-              <p className="text-sm text-muted-foreground">
-                Ask detailed questions for better advice
-              </p>
-            </div>
-            <div className="p-4 rounded-lg bg-muted/50">
-              <p className="font-medium mb-1">📊 Track Regularly</p>
-              <p className="text-sm text-muted-foreground">
-                More data means more accurate insights
-              </p>
-            </div>
-            <div className="p-4 rounded-lg bg-muted/50">
-              <p className="font-medium mb-1">🎯 Set Goals</p>
-              <p className="text-sm text-muted-foreground">
-                Goals help AI provide targeted advice
-              </p>
-            </div>
-            <div className="p-4 rounded-lg bg-muted/50">
-              <p className="font-medium mb-1">🔄 Check Weekly</p>
-              <p className="text-sm text-muted-foreground">
-                Review insights regularly for best results
-              </p>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        ))}
+        
+        {isLoading && (
+          <div style={{ textAlign: 'left', marginBottom: '15px' }}>
+            <div style={{
+              display: 'inline-block',
+              padding: '10px 15px',
+              borderRadius: '8px',
+              backgroundColor: 'white',
+              border: '1px solid #ddd'
+            }}>
+              <strong>AI Assistant:</strong><br />
+              <em>Thinking...</em>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Suggested Questions */}
+      {messages.length === 1 && (
+        <div style={{ marginBottom: '20px' }}>
+          <h4>Try asking me:</h4>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px', marginTop: '10px' }}>
+            {suggestedQuestions.map((question, index) => (
+              <button
+                key={index}
+                onClick={() => {
+                  setInput(question);
+                  setTimeout(() => handleSend(), 100);
+                }}
+                style={{
+                  padding: '8px 12px',
+                  border: '1px solid #10b981',
+                  borderRadius: '4px',
+                  backgroundColor: 'white',
+                  color: '#10b981',
+                  cursor: 'pointer',
+                  fontSize: '14px'
+                }}
+                onMouseOver={(e) => e.target.style.backgroundColor = '#f0f9ff'}
+                onMouseOut={(e) => e.target.style.backgroundColor = 'white'}
+              >
+                {question}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Input */}
+      <div style={{ display: 'flex', gap: '10px' }}>
+        <textarea
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyPress={handleKeyPress}
+          placeholder="Ask me anything about finances..."
+          style={{ 
+            flex: 1, 
+            padding: '10px', 
+            border: '1px solid #ddd', 
+            borderRadius: '4px',
+            resize: 'none',
+            height: '60px'
+          }}
+          disabled={isLoading}
+        />
+        <button 
+          onClick={handleSend}
+          disabled={!input.trim() || isLoading}
+          style={{ 
+            padding: '10px 20px', 
+            backgroundColor: input.trim() && !isLoading ? '#10b981' : '#ccc', 
+            color: 'white', 
+            border: 'none', 
+            borderRadius: '4px',
+            cursor: input.trim() && !isLoading ? 'pointer' : 'not-allowed',
+            minWidth: '80px'
+          }}
+        >
+          {isLoading ? '...' : 'Send'}
+        </button>
+      </div>
     </div>
   );
 }

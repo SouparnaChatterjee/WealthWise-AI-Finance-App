@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -52,6 +52,7 @@ export function RegisterForm() {
           name: data.name,
           email: data.email,
           password: data.password,
+          confirmPassword: data.confirmPassword,
         }),
       });
 
@@ -108,7 +109,7 @@ export function RegisterForm() {
           <Input
             id="password"
             type={showPassword ? 'text' : 'password'}
-            placeholder="••••••••"
+            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
             autoComplete="new-password"
             {...register('password')}
             error={errors.password?.message}
@@ -155,7 +156,7 @@ export function RegisterForm() {
           <Input
             id="confirmPassword"
             type={showConfirmPassword ? 'text' : 'password'}
-            placeholder="••••••••"
+            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
             autoComplete="new-password"
             {...register('confirmPassword')}
             error={errors.confirmPassword?.message}

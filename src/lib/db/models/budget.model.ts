@@ -1,46 +1,39 @@
-import mongoose, { Schema, Document, Model } from 'mongoose';
+﻿import mongoose, { Schema, Document, Model } from 'mongoose';
 
 export interface IBudget extends Document {
-  _id: mongoose.Types.ObjectId;
-  userId: mongoose.Types.ObjectId;
+  _id: string;
+  userId: string;
   name: string;
   category: string;
   amount: number;
   spent: number;
   period: 'weekly' | 'monthly' | 'yearly';
-  startDate: Date;
-  endDate: Date;
   color: string;
-  isActive: boolean;
-  notifications: boolean;
   notificationThreshold: number;
+  isActive: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
 
-const budgetSchema = new Schema<IBudget>(
+const BudgetSchema = new Schema<IBudget>(
   {
     userId: {
-      type: Schema.Types.ObjectId,
-      ref: 'User',
+      type: String,
       required: true,
       index: true,
     },
     name: {
       type: String,
-      required: [true, 'Budget name is required'],
-      trim: true,
-      maxlength: [50, 'Name cannot exceed 50 characters'],
+      required: true,
     },
     category: {
       type: String,
-      required: [true, 'Category is required'],
-      trim: true,
+      required: true,
     },
     amount: {
       type: Number,
-      required: [true, 'Budget amount is required'],
-      min: [1, 'Amount must be at least 1'],
+      required: true,
+      min: 0,
     },
     spent: {
       type: Number,
@@ -52,25 +45,9 @@ const budgetSchema = new Schema<IBudget>(
       enum: ['weekly', 'monthly', 'yearly'],
       default: 'monthly',
     },
-    startDate: {
-      type: Date,
-      required: true,
-    },
-    endDate: {
-      type: Date,
-      required: true,
-    },
     color: {
       type: String,
-      default: '#10B981',
-    },
-    isActive: {
-      type: Boolean,
-      default: true,
-    },
-    notifications: {
-      type: Boolean,
-      default: true,
+      default: '#10b981',
     },
     notificationThreshold: {
       type: Number,
@@ -78,16 +55,20 @@ const budgetSchema = new Schema<IBudget>(
       min: 0,
       max: 100,
     },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
   },
   {
     timestamps: true,
   }
 );
 
-budgetSchema.index({ userId: 1, isActive: 1 });
-budgetSchema.index({ userId: 1, category: 1 });
+BudgetSchema.index({ userId: 1, category: 1 });
 
-const Budget: Model<IBudget> =
-  mongoose.models.Budget || mongoose.model<IBudget>('Budget', budgetSchema);
+const Budget: Model<IBudget> = 
+  mongoose.models.Budget || 
+  mongoose.model<IBudget>('Budget', BudgetSchema);
 
 export default Budget;
