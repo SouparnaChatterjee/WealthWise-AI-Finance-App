@@ -20,4 +20,7 @@ export const transactionSchema = z.object({
   isRecurring: z.boolean().optional().default(false),
 });
 
+export const transactionUpdateSchema = transactionSchema.partial();
+
 export type TransactionInput = z.infer<typeof transactionSchema>;
+export type TransactionUpdateInput = z.infer<typeof transactionUpdateSchema>;

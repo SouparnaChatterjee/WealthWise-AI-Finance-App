@@ -26,7 +26,6 @@ export default function AIAdvisorPage() {
     setInput('');
     setIsLoading(true);
 
-    // Simulate AI response
     setTimeout(() => {
       const aiMessage = {
         id: (Date.now() + 1).toString(),
@@ -40,10 +39,10 @@ export default function AIAdvisorPage() {
 
   const generateResponse = (question) => {
     const responses = {
-      'save money': 'Here are some great ways to save money:\n• Track your expenses\n• Create a budget using the 50/30/20 rule\n• Cut unnecessary subscriptions\n• Cook at home instead of dining out\n• Set up automatic savings',
-      'budget': 'The 50/30/20 rule is a great budgeting method:\n• 50% for needs (rent, groceries, utilities)\n• 30% for wants (entertainment, dining out)\n• 20% for savings and debt repayment',
-      'emergency fund': 'Your emergency fund should cover 3-6 months of expenses. Start small and build gradually:\n• Begin with  as initial goal\n• Save automatically each month\n• Keep it in a high-yield savings account',
-      'expenses': 'To reduce expenses:\n• Review monthly subscriptions\n• Use coupons and cashback apps\n• Buy generic brands\n• Plan meals and shop with a list\n• Consider cheaper alternatives for entertainment'
+      'save money': 'Here are ways to save money: Track expenses, Create budgets, Cut subscriptions, Cook at home.',
+      'budget': 'The 50/30/20 rule: 50% needs, 30% wants, 20% savings.',
+      'emergency fund': 'Emergency fund should cover 3-6 months expenses. Start with $1000.',
+      'expenses': 'Reduce expenses: Review subscriptions, Use coupons, Buy generic brands.'
     };
 
     for (let key in responses) {
@@ -52,7 +51,7 @@ export default function AIAdvisorPage() {
       }
     }
 
-    return Great question! Here's my advice: Focus on tracking your spending first, then create a realistic budget. Small consistent changes make the biggest impact on your financial health. Would you like specific advice on any area of your finances?;
+    return 'Great question! Focus on tracking spending and creating budgets for better financial health.';
   };
 
   const handleKeyPress = (e) => {
@@ -64,46 +63,33 @@ export default function AIAdvisorPage() {
 
   const suggestedQuestions = [
     'How can I save more money?',
-    "What's the 50/30/20 rule?",
+    'What is the 50/30/20 rule?',
     'How to create a budget?',
     'Tips for reducing expenses'
   ];
 
   return (
-    <div style={{ padding: '20px', maxWidth: '800px', margin: '0 auto' }}>
-      <h1 style={{ fontSize: '32px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-        🤖 AI Financial Advisor
-      </h1>
+    <div className="p-6 max-w-4xl mx-auto">
+      <div className="flex items-center gap-3 mb-6">
+        <span className="text-4xl">🤖</span>
+        <h1 className="text-3xl font-bold text-foreground">AI Financial Advisor</h1>
+      </div>
 
-      {/* Messages */}
-      <div style={{ 
-        backgroundColor: '#f8f9fa', 
-        border: '1px solid #ddd', 
-        borderRadius: '8px', 
-        padding: '20px',
-        marginBottom: '20px',
-        height: '400px',
-        overflowY: 'auto'
-      }}>
+      <div className="bg-muted/30 border rounded-lg p-6 mb-6 h-96 overflow-y-auto">
         {messages.map((message) => (
           <div 
             key={message.id}
-            style={{ 
-              marginBottom: '15px',
-              textAlign: message.role === 'user' ? 'right' : 'left'
-            }}
+            className={`mb-4 flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
-            <div style={{
-              display: 'inline-block',
-              padding: '10px 15px',
-              borderRadius: '8px',
-              maxWidth: '70%',
-              backgroundColor: message.role === 'user' ? '#10b981' : 'white',
-              color: message.role === 'user' ? 'white' : 'black',
-              border: message.role === 'assistant' ? '1px solid #ddd' : 'none'
-            }}>
-              <strong>{message.role === 'user' ? 'You' : 'AI Assistant'}:</strong><br />
-              <div style={{ whiteSpace: 'pre-line', marginTop: '5px' }}>
+            <div className={`max-w-[70%] p-3 rounded-lg ${
+              message.role === 'user' 
+                ? 'bg-primary text-primary-foreground' 
+                : 'bg-background border'
+            }`}>
+              <div className="font-semibold text-sm mb-1">
+                {message.role === 'user' ? 'You' : 'AI Assistant'}
+              </div>
+              <div className="whitespace-pre-line text-sm">
                 {message.content}
               </div>
             </div>
@@ -111,26 +97,19 @@ export default function AIAdvisorPage() {
         ))}
         
         {isLoading && (
-          <div style={{ textAlign: 'left', marginBottom: '15px' }}>
-            <div style={{
-              display: 'inline-block',
-              padding: '10px 15px',
-              borderRadius: '8px',
-              backgroundColor: 'white',
-              border: '1px solid #ddd'
-            }}>
-              <strong>AI Assistant:</strong><br />
-              <em>Thinking...</em>
+          <div className="flex justify-start mb-4">
+            <div className="bg-background border p-3 rounded-lg">
+              <div className="font-semibold text-sm mb-1">AI Assistant</div>
+              <div className="text-sm italic text-muted-foreground">Thinking...</div>
             </div>
           </div>
         )}
       </div>
 
-      {/* Suggested Questions */}
       {messages.length === 1 && (
-        <div style={{ marginBottom: '20px' }}>
-          <h4>Try asking me:</h4>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px', marginTop: '10px' }}>
+        <div className="mb-6">
+          <h4 className="font-medium mb-3 text-foreground">Try asking me:</h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             {suggestedQuestions.map((question, index) => (
               <button
                 key={index}
@@ -138,17 +117,7 @@ export default function AIAdvisorPage() {
                   setInput(question);
                   setTimeout(() => handleSend(), 100);
                 }}
-                style={{
-                  padding: '8px 12px',
-                  border: '1px solid #10b981',
-                  borderRadius: '4px',
-                  backgroundColor: 'white',
-                  color: '#10b981',
-                  cursor: 'pointer',
-                  fontSize: '14px'
-                }}
-                onMouseOver={(e) => e.target.style.backgroundColor = '#f0f9ff'}
-                onMouseOut={(e) => e.target.style.backgroundColor = 'white'}
+                className="p-2 text-sm border border-primary text-primary bg-background hover:bg-primary/10 rounded transition-colors text-left"
               >
                 {question}
               </button>
@@ -157,35 +126,19 @@ export default function AIAdvisorPage() {
         </div>
       )}
 
-      {/* Input */}
-      <div style={{ display: 'flex', gap: '10px' }}>
+      <div className="flex gap-3">
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyPress={handleKeyPress}
           placeholder="Ask me anything about finances..."
-          style={{ 
-            flex: 1, 
-            padding: '10px', 
-            border: '1px solid #ddd', 
-            borderRadius: '4px',
-            resize: 'none',
-            height: '60px'
-          }}
+          className="flex-1 p-3 border border-input bg-background text-foreground rounded resize-none h-16"
           disabled={isLoading}
         />
         <button 
           onClick={handleSend}
           disabled={!input.trim() || isLoading}
-          style={{ 
-            padding: '10px 20px', 
-            backgroundColor: input.trim() && !isLoading ? '#10b981' : '#ccc', 
-            color: 'white', 
-            border: 'none', 
-            borderRadius: '4px',
-            cursor: input.trim() && !isLoading ? 'pointer' : 'not-allowed',
-            minWidth: '80px'
-          }}
+          className="px-6 py-3 bg-primary text-primary-foreground rounded hover:bg-primary/90 disabled:opacity-50"
         >
           {isLoading ? '...' : 'Send'}
         </button>

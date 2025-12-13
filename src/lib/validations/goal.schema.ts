@@ -10,4 +10,7 @@ export const goalSchema = z.object({
   color: z.string().min(1, 'Color is required'),
 });
 
+export const goalUpdateSchema = goalSchema.partial();
+
 export type GoalInput = z.infer<typeof goalSchema>;
+export type GoalUpdateInput = z.infer<typeof goalUpdateSchema>;

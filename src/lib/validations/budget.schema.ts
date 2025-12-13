@@ -12,4 +12,7 @@ export const budgetSchema = z.object({
   notificationThreshold: z.number().min(50).max(100).optional().default(80),
 });
 
+export const budgetUpdateSchema = budgetSchema.partial();
+
 export type BudgetInput = z.infer<typeof budgetSchema>;
+export type BudgetUpdateInput = z.infer<typeof budgetUpdateSchema>;
