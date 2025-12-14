@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 
@@ -16,6 +16,8 @@ export default function AIAdvisorPage() {
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
 
+    console.log('?? SENDING MESSAGE:', input);
+
     const userMessage = {
       id: Date.now().toString(),
       role: 'user',
@@ -23,35 +25,45 @@ export default function AIAdvisorPage() {
     };
 
     setMessages(prev => [...prev, userMessage]);
+    const currentInput = input;
     setInput('');
     setIsLoading(true);
 
-    setTimeout(() => {
+    try {
+      console.log('?? CALLING OPENAI API...');
+      
+      const response = await fetch('/api/ai/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: [{ role: 'user', content: currentInput }]
+        })
+      });
+
+      console.log('? API RESPONSE STATUS:', response.status);
+      
+      const data = await response.json();
+      console.log('?? API RESPONSE DATA:', data);
+
       const aiMessage = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: generateResponse(input),
+        content: data.message || 'Sorry, I encountered an error.',
       };
+      
       setMessages(prev => [...prev, aiMessage]);
+    } catch (error) {
+      console.error('? API ERROR:', error);
+      
+      const errorMessage = {
+        id: (Date.now() + 1).toString(),
+        role: 'assistant',
+        content: 'Sorry, I encountered an error. Please try again.',
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
       setIsLoading(false);
-    }, 1000);
-  };
-
-  const generateResponse = (question) => {
-    const responses = {
-      'save money': 'Here are ways to save money: Track expenses, Create budgets, Cut subscriptions, Cook at home.',
-      'budget': 'The 50/30/20 rule: 50% needs, 30% wants, 20% savings.',
-      'emergency fund': 'Emergency fund should cover 3-6 months expenses. Start with $1000.',
-      'expenses': 'Reduce expenses: Review subscriptions, Use coupons, Buy generic brands.'
-    };
-
-    for (let key in responses) {
-      if (question.toLowerCase().includes(key)) {
-        return responses[key];
-      }
     }
-
-    return 'Great question! Focus on tracking spending and creating budgets for better financial health.';
   };
 
   const handleKeyPress = (e) => {
@@ -71,19 +83,20 @@ export default function AIAdvisorPage() {
   return (
     <div className="p-6 max-w-4xl mx-auto">
       <div className="flex items-center gap-3 mb-6">
-        <span className="text-4xl">🤖</span>
+        <span className="text-4xl">??</span>
         <h1 className="text-3xl font-bold text-foreground">AI Financial Advisor</h1>
+        <span className="px-3 py-1 bg-green-100 text-green-800 text-xs rounded-full">POWERED BY OPENAI</span>
       </div>
 
       <div className="bg-muted/30 border rounded-lg p-6 mb-6 h-96 overflow-y-auto">
         {messages.map((message) => (
-          <div 
+          <div
             key={message.id}
             className={`mb-4 flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div className={`max-w-[70%] p-3 rounded-lg ${
-              message.role === 'user' 
-                ? 'bg-primary text-primary-foreground' 
+              message.role === 'user'
+                ? 'bg-primary text-primary-foreground'
                 : 'bg-background border'
             }`}>
               <div className="font-semibold text-sm mb-1">
@@ -95,12 +108,12 @@ export default function AIAdvisorPage() {
             </div>
           </div>
         ))}
-        
+
         {isLoading && (
           <div className="flex justify-start mb-4">
             <div className="bg-background border p-3 rounded-lg">
               <div className="font-semibold text-sm mb-1">AI Assistant</div>
-              <div className="text-sm italic text-muted-foreground">Thinking...</div>
+              <div className="text-sm italic text-muted-foreground">?? Thinking with AI...</div>
             </div>
           </div>
         )}
@@ -135,12 +148,12 @@ export default function AIAdvisorPage() {
           className="flex-1 p-3 border border-input bg-background text-foreground rounded resize-none h-16"
           disabled={isLoading}
         />
-        <button 
+        <button
           onClick={handleSend}
           disabled={!input.trim() || isLoading}
           className="px-6 py-3 bg-primary text-primary-foreground rounded hover:bg-primary/90 disabled:opacity-50"
         >
-          {isLoading ? '...' : 'Send'}
+          {isLoading ? '??' : 'Send'}
         </button>
       </div>
     </div>

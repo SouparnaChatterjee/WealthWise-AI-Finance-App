@@ -11,11 +11,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'WealthWise - Smart Finance Management',
-  description: 'AI-powered personal finance management application',
+  title: 'WealthWise - Authentication',
+  description: 'Login or create your WealthWise account',
 };
 
-export default function RootLayout({
+export default function AuthLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -25,8 +25,14 @@ export default function RootLayout({
       <body className={`${inter.variable} font-sans antialiased`}>
         <ThemeProvider>
           <AuthProvider>
-            {children}
-            <Toaster />
+            <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-4 sm:p-6 lg:p-8">
+              <div className="w-full max-w-lg">
+                <div className="bg-card p-6 sm:p-8 lg:p-10 rounded-xl shadow-lg border border-border">
+                  {children}
+                </div>
+              </div>
+              <Toaster />
+            </div>
           </AuthProvider>
         </ThemeProvider>
       </body>

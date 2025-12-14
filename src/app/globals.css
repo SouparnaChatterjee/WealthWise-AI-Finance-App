@@ -49,6 +49,32 @@
   }
 }
 
+@layer utilities {
+  .mobile-container {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  
+  .mobile-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4;
+  }
+  
+  .mobile-text {
+    @apply text-sm sm:text-base;
+  }
+  
+  .mobile-padding {
+    @apply p-4 sm:p-6 lg:p-8;
+  }
+  
+  .hide-on-mobile {
+    @apply block sm:hidden;
+  }
+  
+  .show-on-mobile {
+    @apply hidden sm:block;
+  }
+}
+
 @layer components {
   .glass {
     background: rgba(255, 255, 255, 0.1);

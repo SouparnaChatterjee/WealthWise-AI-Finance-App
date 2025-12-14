@@ -16,4 +16,4 @@ export default function LoginPage() {
       <LoginForm />
     </div>
   );
-}
+}export const dynamic = 'force-dynamic';

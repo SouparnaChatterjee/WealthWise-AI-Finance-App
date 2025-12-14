@@ -16,4 +16,4 @@ export default function RegisterPage() {
       <RegisterForm />
     </div>
   );
-}
+}export const dynamic = 'force-dynamic';

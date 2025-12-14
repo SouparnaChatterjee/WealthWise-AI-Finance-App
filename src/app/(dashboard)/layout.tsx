@@ -10,22 +10,28 @@ export default function DashboardLayout({
 }) {
   return (
     <div className="min-h-screen flex bg-background text-foreground">
-      {/* Sidebar - Desktop */}
-      <aside className="hidden md:flex w-64 flex-col fixed inset-y-0 z-50">
+      {/* Sidebar - Desktop only */}
+      <aside className="hidden lg:flex w-64 flex-col fixed inset-y-0 z-50 bg-card border-r">
         <Sidebar />
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 md:ml-64">
+      <div className="flex-1 lg:ml-64">
         <Navbar />
-        <main className="p-4 md:p-6 pb-20 md:pb-6 min-h-[calc(100vh-4rem)] bg-background">
-          {children}
+        <main className="mobile-container mobile-padding pb-20 lg:pb-6 min-h-[calc(100vh-4rem)] bg-background">
+          <div className="max-w-7xl mx-auto">
+            {children}
+          </div>
         </main>
-        <Footer />
+        <div className="hidden lg:block">
+          <Footer />
+        </div>
       </div>
 
-      {/* Mobile Navigation */}
-      <MobileNav />
+      {/* Mobile Navigation - Mobile only */}
+      <div className="lg:hidden">
+        <MobileNav />
+      </div>
     </div>
   );
 }
